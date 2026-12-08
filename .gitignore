@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude code (local)
+.claude/settings.local.json
+.claude/worktrees/
+
+# personal drafts, not published
+/notes/
