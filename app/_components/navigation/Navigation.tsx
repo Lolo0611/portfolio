@@ -1,78 +1,107 @@
 "use client"
 
-import { useState } from "react"
-import { Button, ButtonSizes, ButtonVariants } from "@/app/_components"
+import { useCallback, useRef, useState } from "react"
 import { Menu, X } from "lucide-react"
 import { navItems, sections } from "@/app/_components/navigation/section"
-import Link from "next/link"
+import { useScrollEffect } from "@/app/_components/hooks/useScrollEffect"
 
 export const Navigation = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [active, setActive] = useState(sections.PROFILE)
+  const progressRef = useRef<HTMLDivElement>(null)
+
+  const update = useCallback(() => {
+    const limit = document.documentElement.scrollHeight - window.innerHeight
+    if (progressRef.current) {
+      const progress = limit > 0 ? window.scrollY / limit : 0
+      progressRef.current.style.transform = `scaleX(${progress})`
+    }
+
+    const current = [...navItems].reverse().find((item) => {
+      const element = document.querySelector(item.href)
+      return (
+        element &&
+        element.getBoundingClientRect().top < window.innerHeight * 0.5
+      )
+    })
+    const atBottom = limit - window.scrollY < 4
+    setActive(atBottom ? sections.CONTACT : (current?.href ?? sections.PROFILE))
+  }, [])
+
+  useScrollEffect(update)
 
   return (
-    <nav
-      className={`bg-light-purple inset-x-0 top-0 z-50 w-full transition-all duration-300`}
-    >
-      <div className="mx-auto max-w-7xl px-4">
-        <div className="flex h-20 items-center justify-between">
-          <Link
+    <>
+      <div
+        ref={progressRef}
+        aria-hidden
+        className="from-violet via-rose to-amber fixed inset-x-0 top-0 z-60 h-0.5 origin-left bg-linear-to-r"
+        style={{ transform: "scaleX(0)" }}
+      />
+      <nav
+        aria-label="Navigation principale"
+        className="text-paper fixed inset-x-3 top-3 z-50 mx-auto md:w-fit"
+      >
+        <div className="bg-ink/70 flex items-center justify-between gap-3 rounded-full border border-white/10 p-1.5 shadow-2xl shadow-black/30 backdrop-blur-xl">
+          <a
             href={sections.PROFILE}
-            className="from-purple to-medium-purple bg-linear-to-r bg-clip-text text-4xl font-extrabold text-transparent"
+            aria-label="Retour en haut de page"
+            className="bg-paper text-ink font-display grid h-10 w-10 place-items-center rounded-full text-sm font-extrabold"
           >
             LS
-          </Link>
+          </a>
 
-          <div className="hidden items-center gap-1 md:flex">
-            {navItems.map((item) =>
-              item.href !== sections.CONTACT ? (
-                <Link
-                  key={item.href}
+          <ul className="hidden items-center gap-1 md:flex">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <a
                   href={item.href}
-                  className="text-purple cursor-pointer rounded-md px-4 py-2 text-lg font-bold transition-colors hover:bg-white"
+                  aria-current={active === item.href ? "true" : undefined}
+                  className={`block rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
+                    active === item.href
+                      ? "bg-violet text-white"
+                      : "text-lilac hover:bg-white/10"
+                  }`}
                 >
                   {item.label}
-                </Link>
-              ) : (
-                <Button key={item.href} href={item.href}>
-                  {item.label}
-                </Button>
-              ),
-            )}
-          </div>
+                </a>
+              </li>
+            ))}
+          </ul>
 
-          <Button
-            variant={ButtonVariants.PRIMARY}
-            size={ButtonSizes.SMALL}
-            className="md:hidden"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          <button
+            type="button"
+            aria-expanded={isMenuOpen}
+            aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-white/10 md:hidden"
           >
-            {isMobileMenuOpen ? (
-              <X className="h-6 w-6" />
+            {isMenuOpen ? (
+              <X className="h-5 w-5" />
             ) : (
-              <Menu className="h-6 w-6" />
+              <Menu className="h-5 w-5" />
             )}
-          </Button>
+          </button>
         </div>
-      </div>
 
-      {isMobileMenuOpen && (
-        <div className="dark:bg-purple border-t bg-white md:hidden">
-          <div className="container mx-auto px-6 py-4">
-            <div className="flex flex-col gap-2">
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
+        {isMenuOpen && (
+          <ul className="bg-ink/95 rise mt-2 rounded-3xl border border-white/10 p-3 backdrop-blur-xl md:hidden">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <a
                   href={item.href}
-                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                  className="hover:bg-light-purple rounded-md py-3 text-sm font-medium text-white transition-colors"
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`font-display block rounded-2xl px-4 py-3 text-2xl font-bold ${
+                    active === item.href ? "bg-violet text-white" : "text-lilac"
+                  }`}
                 >
                   {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-    </nav>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </nav>
+    </>
   )
 }

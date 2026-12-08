@@ -1,100 +1,31 @@
-import { Github, Linkedin, Mail } from "lucide-react"
-import { navItems, sections } from "@/app/_components/navigation/section"
+import { navItems } from "@/app/_components/navigation/section"
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-purple mx-auto border-t text-white">
-      <div className="container mx-auto py-12">
-        <div className="mb-8 grid gap-8 px-6 md:grid-cols-4 md:px-0">
-          <div>
-            <h3 className="mb-4 font-bold text-white">Laura Scolan</h3>
-            <p className="text-sm text-white">
-              Développeuse Web Front-end spécialisée en React, React Native et
-              Next.js
-            </p>
-          </div>
-          <div>
-            <h4 className="mb-4 font-semibold text-white">Navigation</h4>
-            <ul className="space-y-2 text-sm">
-              {navItems.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    className="transition-colors hover:text-white"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 className="mb-4 font-semibold text-white">Liens</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a
-                  href={sections.CONTACT}
-                  className="transition-colors hover:text-white"
-                >
-                  Contact
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com"
-                  className="transition-colors hover:text-white"
-                >
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/laura-scolan-7768801ab"
-                  className="transition-colors hover:text-white"
-                >
-                  LinkedIn
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="mb-4 font-semibold text-white">Réseaux</h4>
-            <div className="flex gap-4">
+    <footer className="bg-ink border-lilac/15 text-lilac/70 border-t px-6 py-10 text-sm">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 md:flex-row">
+        <p>&copy; {currentYear} Laura Scolan. Tous droits réservés.</p>
+        <ul className="flex flex-wrap justify-center gap-6">
+          {navItems.map((item) => (
+            <li key={item.href}>
               <a
-                href="https://github.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-white"
+                href={item.href}
+                className="hover:text-paper transition-colors"
               >
-                <Github className="h-5 w-5" />
+                {item.label}
               </a>
-              <a
-                href="https://www.linkedin.com/in/laura-scolan-7768801ab"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-white"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
-
-              <a
-                href="mailto:scolan.laura@gmail.com"
-                className="transition-colors hover:text-white"
-              >
-                <Mail className="h-5 w-5" />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-white pt-8">
-          <div className="flex flex-col items-center justify-between text-sm text-white md:flex-row">
-            <p>&copy; {currentYear} Laura Scolan. Tout droit réservé.</p>
-            <p>Fait avec Next.js, React, et Tailwind CSS</p>
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
+        <a
+          href="/portfolio.md"
+          type="text/markdown"
+          className="hover:text-paper underline underline-offset-4 transition-colors"
+        >
+          Version Markdown pour IA
+        </a>
       </div>
     </footer>
   )

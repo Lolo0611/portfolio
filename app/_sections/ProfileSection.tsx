@@ -1,59 +1,57 @@
-"use client"
-
-import { Button, ButtonSizes, ButtonVariants, Divider } from "@/app/_components"
-import { ArrowRight } from "lucide-react"
-import Image from "next/image"
+import { ArrowRight, Download } from "lucide-react"
 import { id, sections } from "@/app/_components/navigation/section"
+import { ParticleName } from "@/app/_components/effects/ParticleName"
+import { Portrait } from "@/app/_components/effects/Portrait"
+import { Magnetic } from "@/app/_components/effects/Magnetic"
+
+const NAME = ["LAURA", "SCOLAN"]
 
 export const ProfileSection = () => {
   return (
     <section
       id={id.PROFILE}
-      className="bg-light-purple text-grey relative flex items-center justify-center overflow-hidden"
+      className="bg-ink text-paper relative flex min-h-svh items-center overflow-hidden px-5 pt-24 pb-16"
     >
-      <div className="relative z-10 container mx-auto flex flex-col gap-3 px-3 py-6 md:mt-24 md:flex-row-reverse md:px-6">
-        <Image
-          className={"mx-auto h-32 w-32 shrink-0 rounded-full md:h-96 md:w-96"}
-          src="/laura.jpeg"
-          width={256}
-          height={256}
-          alt="profile"
-          style={{ objectFit: "cover" }}
-        />
-        <div className="flex flex-col gap-8">
-          <h1 className="font-regular text-2xl md:text-4xl">
-            Bonjour, Je suis{" "}
-            <span className={"text-purple font-bold"}>Laura SCOLAN</span>
-            <br />
-            <span className={"text-2xl md:text-4xl"}>
-              Développeuse{" "}
-              <span
-                className={"text-purple text-2xl font-semibold md:text-4xl"}
-              >
-                Web Front-end spécialisée en React et Next.js
-              </span>
-            </span>
-          </h1>
+      <div aria-hidden className="absolute inset-0">
+        <div className="aurora bg-violet/50 -top-40 -left-32 h-136 w-136" />
+        <div className="aurora bg-rose/25 right-0 -bottom-48 h-120 w-120 [animation-delay:-7s]" />
+        <div className="aurora bg-amber/15 top-1/3 left-1/2 h-80 w-80 [animation-delay:-12s]" />
+        <div className="grain absolute inset-0" />
+      </div>
 
-          <Divider color="bg-medium-purple" />
-
-          <p className="max-w-2xl text-lg leading-relaxed">
-            Développeuse Front-end spécialisée en React, Next.js et React Native
-            avec une expérience confirmée sur des projets grand public. Habituée
-            à prendre en charge un projet de l’architecture au développement
-            jusqu’à la mise en production.
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.5fr_1fr]">
+        <div className="min-w-0">
+          <p className="rise text-lilac mb-4 font-mono text-xs tracking-[0.3em] uppercase">
+            Bonjour, je suis
           </p>
-          <Button
-            size={ButtonSizes.MEDIUM}
-            variant={ButtonVariants.PRIMARY}
-            onClick={() => {
-              const element = document.querySelector(sections.PORTFOLIO)
-              element?.scrollIntoView({ behavior: "smooth" })
-            }}
-          >
-            Voir mon travail
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
+
+          <ParticleName lines={NAME} />
+
+          <p className="rise font-display mt-8 max-w-2xl text-2xl leading-snug font-medium [animation-delay:600ms] md:text-3xl">
+            Développeuse front-end{" "}
+            <span className="text-gradient block w-fit pr-[0.15em] font-serif text-[1.15em] italic">
+              React, Next.js & React Native
+            </span>
+          </p>
+
+          <div className="rise mt-8 flex flex-wrap gap-3 [animation-delay:900ms]">
+            <Magnetic>
+              <a href={sections.PORTFOLIO} className="btn btn-primary">
+                Voir mes projets
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a href="/CV.pdf" download="CV" className="btn btn-ghost">
+                Télécharger mon CV
+                <Download className="h-4 w-4" />
+              </a>
+            </Magnetic>
+          </div>
+        </div>
+
+        <div className="rise mx-auto w-64 [animation-delay:400ms] sm:w-80 lg:w-full lg:max-w-sm">
+          <Portrait />
         </div>
       </div>
     </section>

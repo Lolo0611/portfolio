@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Laura Scolan
 
-## Getting Started
+Next.js (App Router), React et Tailwind CSS. Les effets (particules, graphe 3D,
+parcours horizontal) sont écrits sans librairie d'animation et se désactivent si
+le visiteur préfère réduire les animations.
 
-First, run the development server:
+## Démarrer
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Modifier le contenu
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Les textes des projets, du parcours, de la stack et du contact sont dans
+`app/_data/content.ts`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Version pour les LLM
 
-## Learn More
+Le contenu du site est aussi servi en Markdown sur `/portfolio.md` et
+`/llms.txt`, généré depuis le même fichier.
 
-To learn more about Next.js, take a look at the following resources:
+## Outils d'assistance au code
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [rtk](https://github.com/rtk-ai/rtk) compresse la sortie des commandes.
+  Configuration du projet : `CLAUDE.md` et `.rtk/filters.toml`.
+- [CodeGraph](https://github.com/colbymchenry/codegraph) indexe le code.
+  Configuration : `.mcp.json` et `.claude/`. L'index est propre à chaque
+  machine, à créer une fois :
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+codegraph init
+```
 
-## Deploy on Vercel
+## Référencement
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Définir `NEXT_PUBLIC_SITE_URL` (ex. `https://mon-domaine.fr`) là où le site est construit :
+l’URL canonique, le sitemap et l’aperçu de partage en dépendent. Sur Vercel, le domaine de
+production est utilisé si la variable est absente.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+L’image de partage est générée par `app/opengraph-image.tsx`.

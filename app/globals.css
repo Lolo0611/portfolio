@@ -1,21 +1,402 @@
-@import url('https://fonts.googleapis.com/css2?family=Londrina+Shadow&display=swap');
 @import "tailwindcss";
 @import "./theme.css";
 
-:root {
-  --font-primary : 'Inter', sans-serif;
-  --font-secondary : 'Londrina Shadow', sans-serif;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  background: var(--color-ink);
 }
 
 body {
-  font-family: var(--font-primary), sans-serif;
+  overflow-x: clip;
 }
 
-@theme {
-  --font-londrina: var(--font-secondary), sans-serif;
+::selection {
+  background: var(--color-rose);
+  color: var(--color-ink);
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex cursor-pointer items-center gap-2 rounded-full border border-transparent px-6 py-3.5 text-sm font-semibold transition-colors duration-300;
+  }
+  .btn-primary {
+    @apply bg-paper text-ink hover:bg-amber;
+  }
+  .btn-ghost {
+    @apply border-lilac/30 text-paper hover:border-lilac hover:bg-lilac/10;
+  }
+  .text-gradient {
+    @apply from-lilac via-rose to-amber bg-linear-to-r bg-clip-text text-transparent;
+  }
+  .field {
+    @apply border-lilac/30 text-paper placeholder:text-lilac/40 focus:border-amber w-full border-b bg-transparent py-3 text-lg transition-colors outline-none;
+  }
+}
+
+/* Each section is a panel sliding over the previous one. */
+.sheet {
+  position: relative;
+  margin-top: -2.5rem;
+  border-top: 1px solid rgb(197 173 227 / 0.25);
+  border-radius: 2.5rem 2.5rem 0 0;
+  box-shadow: 0 -24px 48px -28px rgb(0 0 0 / 0.7);
+}
+
+/* A section that fits in one screen: below the nav, above the next sheet
+   (which covers its last 2.5rem). */
+.fit {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh + 2.5rem);
+  overflow: hidden;
+  padding: 4.5rem 1.25rem 3rem;
+  scroll-margin-top: -88px;
+}
+
+@media (max-width: 1023px), (max-height: 820px) {
+  .fit-head h2 {
+    font-size: 2.5rem;
+  }
+
+  .fit-head p {
+    margin-bottom: 0.25rem;
+  }
+}
+
+/* Small phones: tighten up so the screenshot and its text stay together. */
+@media (max-width: 599px) and (max-height: 740px) {
+  .fit-head p,
+  .fit-optional {
+    display: none;
+  }
+
+  .fit [data-stage] {
+    height: 8.5rem;
+  }
+
+  .fit article p,
+  .fit article ul {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+}
+
+/* ---------- From plan to production ---------- */
+
+.delivery-pin {
+  display: flex;
+  align-items: center;
+  padding: 4.5rem 1.25rem 1.5rem;
+}
+
+/* Pinned while scrolling walks through the three steps. */
+@media (min-height: 500px) and (prefers-reduced-motion: no-preference) {
+  .delivery {
+    height: calc(175svh + 2.5rem);
+  }
+
+  .delivery-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+
+.blueprint {
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(rgb(197 173 227 / 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(197 173 227 / 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ---------- Hero ---------- */
+
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(12vw, 8vh, 0) scale(1.25);
+  }
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+/* The real <h1> stays in the page; the canvas paints over it once ready. */
+.particle-title {
+  opacity: 0;
+  animation: appear 0.6s ease 3s forwards;
+}
+
+[data-particles="on"] .particle-title {
+  animation: none;
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+/* Quick text swap, for content that changes while scrolling. */
+.swap {
+  animation: rise-short 0.25s ease-out both;
+}
+
+@keyframes rise-short {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+/* ---------- Portrait ---------- */
+
+.parallax {
+  translate: calc(var(--px, 0) * var(--depth)) calc(var(--py, 0) * var(--depth));
+  transition: translate 0.3s ease-out;
+}
+
+/* Rounded bottom only, matching the circle behind: the head stays free. */
+.portrait-clip {
+  clip-path: inset(0 round 0 0 50% 50% / 0 0 32.57% 32.57%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(
+    rgb(255 255 255 / 0.22) 1px,
+    transparent 1.5px
+  );
+  background-size: 18px 18px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+
+.orbit {
+  background: conic-gradient(
+    transparent 40%,
+    var(--color-rose),
+    var(--color-amber),
+    transparent 90%
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2px),
+    black calc(100% - 1.5px)
+  );
+  animation: spin 9s linear infinite;
+}
+
+/* ---------- Project carousel ---------- */
+
+/* Soft floor reflection (ignored by browsers that don't support it). */
+.reflect {
+  -webkit-box-reflect: below 4px
+    linear-gradient(transparent 78%, rgb(0 0 0 / 0.3));
+}
+
+/* Card lit by the pointer: a reflection, and a border that follows it. */
+.spot::before,
+.spot::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.spot::before {
+  inset: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 0),
+    var(--sheen, rgb(255 255 255 / 0.16)),
+    transparent 65%
+  );
+}
+
+.spot::after {
+  inset: -1px;
+  padding: 2px;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 0),
+    white,
+    var(--glow, var(--branch)) 45%,
+    transparent 85%
+  );
+  mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  mask-composite: exclude;
+}
+
+.spot:hover::before,
+.spot:hover::after {
+  opacity: 1;
+}
+
+/* Project screens clip their content and are lighter than the dark cards. */
+.spot-screen {
+  --sheen: rgb(255 255 255 / 0.3);
+}
+
+.spot-screen::after {
+  inset: 0;
+  padding: 1.5px;
+}
+
+/* ---------- Project sheet ---------- */
+
+.project-sheet {
+  max-height: calc(100svh - 1.5rem);
+}
+
+/* The sheet takes the focus on opening; the ring is for its controls. */
+.project-sheet:focus-visible {
+  outline: none;
+}
+
+.project-sheet[open] {
+  animation: rise 0.35s ease-out both;
+}
+
+/* The page behind must not scroll while a sheet is open. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.feature-lead {
+  background-image: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--glow) 22%, transparent),
+    transparent 65%
+  );
+}
+
+/* ---------- Git timeline: horizontal on large screens ---------- */
+
+.git-graph {
+  display: none;
+}
+
+@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .timeline-pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    overflow: clip;
+    padding-block: 4.5rem 0.5rem;
+  }
+
+  /* Sizes below match GitGraph.tsx */
+  .git-track {
+    position: relative;
+    width: 2900px;
+    height: 500px;
+    will-change: transform;
+  }
+
+  .git-graph {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .git-gutter {
+    display: none;
+  }
+
+  .git-commit {
+    position: absolute;
+    left: var(--x);
+    width: 400px;
+    padding: 0;
+  }
+
+  .git-commit[data-side="up"] {
+    bottom: 290px;
+  }
+
+  .git-commit[data-side="down"] {
+    top: 290px;
+  }
+
+  .git-commit article {
+    margin: 0;
+    opacity: 0.72;
+  }
+
+  .git-commit article:hover {
+    opacity: 1;
+  }
+
+  .git-commit[data-focus] article {
+    border-color: var(--branch);
+    background-image: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--branch) 14%, transparent),
+      transparent 60%
+    );
+    opacity: 1;
+  }
+}
+
+/* Very short screens: give the graph a few more pixels. */
+@media (min-width: 1024px) and (min-height: 640px) and (max-height: 700px) {
+  .timeline-pin {
+    padding-block: 3.75rem 0;
+  }
+}
+
+/* Short laptop screens: a smaller title leaves room for the graph. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .timeline-pin h2 {
+    font-size: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .particle-title {
+    opacity: 1;
+  }
 }

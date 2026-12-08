@@ -1,5 +1,7 @@
 export * from "./ProfileSection"
+export * from "./AboutSection"
 export * from "./PortfolioSection"
+export * from "./DeliverySection"
 export * from "./ExperiencesSection"
 export * from "./StackTechnique"
 export * from "./ContactSection"
